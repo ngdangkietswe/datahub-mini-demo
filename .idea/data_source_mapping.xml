@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query.sql" value="d3e48557-a4c9-49b1-801d-c377d0dc62bc" />
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query_1.sql" value="d3e48557-a4c9-49b1-801d-c377d0dc62bc" />
+    <file url="file://$PROJECT_DIR$/init.sql" value="d3e48557-a4c9-49b1-801d-c377d0dc62bc" />
+  </component>
+</project>

@@ -1,0 +1,104 @@
+services:
+
+  # =======================
+  # PostgreSQL
+  # =======================
+  postgres:
+    profiles:
+      - core
+    image: postgres:${POSTGRES_VERSION:-15}
+    container_name: swe-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    command: [ "postgres", "-c", "wal_level=logical" ]
+    volumes:
+      - swe-postgres:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks: [ swe-network ]
+
+  # =======================
+  # Zookeeper
+  # =======================
+  zookeeper:
+    profiles:
+      - core
+    image: debezium/zookeeper:${DEBEZIUM_VERSION:-2.5}
+    container_name: swe-zookeeper
+    restart: unless-stopped
+    ports:
+      - "2181:2181"
+    environment:
+      JVMFLAGS: "-Xms256m -Xmx256m"
+      LOG_LEVEL: WARN
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks: [ swe-network ]
+
+  # =======================
+  # Kafka
+  # =======================
+  kafka:
+    profiles:
+      - core
+    image: debezium/kafka:${DEBEZIUM_VERSION:-2.5}
+    container_name: swe-kafka
+    restart: unless-stopped
+    depends_on: [ zookeeper ]
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      ZOOKEEPER_CONNECT: swe-zookeeper:2181
+      KAFKA_HEAP_OPTS: "-Xms512m -Xmx512m"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_RETENTION_HOURS: "1"
+      KAFKA_LISTENERS: PLAINTEXT://swe-kafka:29092,PLAINTEXT_HOST://swe-kafka:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://swe-kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks: [ swe-network ]
+
+  # =======================
+  # Kafka UI (AKHQ)
+  # =======================
+  kafka-ui:
+    profiles:
+      - core
+    image: tchiotludo/akhq:0.24.0
+    container_name: swe-kafka-ui
+    restart: unless-stopped
+    ports:
+      - "8088:8080"
+    environment:
+      AKHQ_CONFIGURATION: |
+        akhq:
+          connections:
+            docker:
+              properties:
+                bootstrap.servers: "swe-kafka:29092"
+    depends_on: [ kafka ]
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    networks: [ swe-network ]
+
+volumes:
+  swe-postgres:
+
+networks:
+  swe-network:
+    driver: bridge

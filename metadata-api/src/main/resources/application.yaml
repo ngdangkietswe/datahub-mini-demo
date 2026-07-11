@@ -1,0 +1,25 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: metadata-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/TryDataHub
+    username: postgres
+    password: 123456
+    hikari:
+      schema: metadata
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    property-naming-strategy: SNAKE_CASE

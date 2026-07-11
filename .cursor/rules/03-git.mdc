@@ -1,0 +1,10 @@
+---
+description: Git conventions
+alwaysApply: true
+---
+
+# Git Conventions
+
+- Branch: `feature/<id>-description` or `fix/<id>-description`
+- Commits: conventional commits (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`)
+- NEVER commit to `main` / `master` directly

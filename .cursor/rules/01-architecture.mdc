@@ -1,0 +1,21 @@
+---
+description: Core architecture rules for try-datahub-mini-demo
+globs: ["**/*.*"]
+alwaysApply: true
+---
+
+# Architecture Rules — try-datahub-mini-demo
+
+## Stack & Architecture
+- **Architecture**: unknown
+
+## General Conventions
+- Follow existing patterns in the codebase strictly
+- Maintain consistency with naming, file structure, and error handling already present
+- Read `docs/architecture/codebase-spec.md` before making any change
+
+## Strict Rules
+- Follow the architecture detected: **unknown**
+- Read `docs/architecture/codebase-spec.md` before suggesting any change
+- NEVER break existing naming conventions
+- NEVER add a dependency without approval

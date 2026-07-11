@@ -1,0 +1,29 @@
+---
+description: Spec-Driven Development workflow rules
+globs: ["specs/**", "design/**"]
+alwaysApply: true
+---
+
+# Spec-Driven Development Rules
+
+## Directory Roles
+- `/specs/<feature>/` — Source of truth for implementation
+- `/design/source/` — Raw input docs (BRD, PRD, txt)
+- `/design/converted/` — Normalized markdown
+
+## File Pipeline (per feature)
+```
+00-anti-hallucination.md  ← AI guardrails
+00-run-ledger.md          ← Execution log
+01-ba-analysis.md         ← Parsed requirements
+02-clarify-questions.md   ← GAPs & answers
+03-feature-spec.md        ← Feature spec (SOURCE OF TRUTH)
+04-technical-design.md    ← Tech design
+05-api-design.md          ← API contracts
+06-task-breakdown.md      ← Implementation tasks
+```
+
+## Anti-Hallucination
+- Only implement what is in `03-feature-spec.md`
+- Never infer fields or logic not explicitly stated
+- If spec is missing → ask user to run `/analyze-ba` first
