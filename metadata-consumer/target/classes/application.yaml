@@ -6,11 +6,9 @@ spring:
     name: metadata-consumer
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/TryDataHub
+    url: jdbc:postgresql://localhost:5432/metadata_db
     username: postgres
-    password: 123456
-    hikari:
-      schema: metadata
+    password: postgres
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -30,8 +28,30 @@ spring:
       group-id: metadata-consumer-group
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-      enable-auto-commit: true
+      enable-auto-commit: false
       auto-offset-reset: earliest
       properties:
         spring.json.trusted.packages: "*"
-        spring.json.value.default.type: java.lang.String
+        spring.json.value.default.type: dev.ngdangkietswe.common.model.DatasetEvent
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    schemas: metadata
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: true
+    kafka:
+      enabled: true

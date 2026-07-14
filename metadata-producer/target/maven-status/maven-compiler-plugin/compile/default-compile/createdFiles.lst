@@ -1,4 +1,6 @@
 dev/ngdangkietswe/config/KafkaProducerConfig.class
+dev/ngdangkietswe/model/DatasetEvent$DatasetSchema.class
 dev/ngdangkietswe/service/MetadataProducerService.class
 dev/ngdangkietswe/MetadataProducerApplication.class
+dev/ngdangkietswe/controller/DatasetController.class
 dev/ngdangkietswe/model/DatasetEvent.class

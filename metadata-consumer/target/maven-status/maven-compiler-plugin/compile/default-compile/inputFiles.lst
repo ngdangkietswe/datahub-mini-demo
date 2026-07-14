@@ -1,6 +1,3 @@
 /Users/nguyendangkiet/Desktop/PERSONAL/PROJECT/LEARN-JAVA/try-datahub-mini-demo/metadata-consumer/src/main/java/dev/ngdangkietswe/MetadataConsumerApplication.java
 /Users/nguyendangkiet/Desktop/PERSONAL/PROJECT/LEARN-JAVA/try-datahub-mini-demo/metadata-consumer/src/main/java/dev/ngdangkietswe/config/KafkaConsumerConfig.java
-/Users/nguyendangkiet/Desktop/PERSONAL/PROJECT/LEARN-JAVA/try-datahub-mini-demo/metadata-consumer/src/main/java/dev/ngdangkietswe/entity/DatasetEntity.java
-/Users/nguyendangkiet/Desktop/PERSONAL/PROJECT/LEARN-JAVA/try-datahub-mini-demo/metadata-consumer/src/main/java/dev/ngdangkietswe/model/DatasetEvent.java
-/Users/nguyendangkiet/Desktop/PERSONAL/PROJECT/LEARN-JAVA/try-datahub-mini-demo/metadata-consumer/src/main/java/dev/ngdangkietswe/repository/DatasetRepository.java
 /Users/nguyendangkiet/Desktop/PERSONAL/PROJECT/LEARN-JAVA/try-datahub-mini-demo/metadata-consumer/src/main/java/dev/ngdangkietswe/service/MetadataConsumerService.java

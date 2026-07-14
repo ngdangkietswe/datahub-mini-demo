@@ -1,12 +1,13 @@
 package dev.ngdangkietswe.service;
 
-import dev.ngdangkietswe.entity.DatasetEntity;
-import dev.ngdangkietswe.repository.DatasetRepository;
+import dev.ngdangkietswe.common.entity.DatasetEntity;
+import dev.ngdangkietswe.common.exception.ApiException;
+import dev.ngdangkietswe.common.exception.ErrorCode;
+import dev.ngdangkietswe.common.repository.DatasetRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.Optional;
+import java.util.List;
 
 /**
  * @author ngdangkietswe
@@ -18,12 +19,12 @@ public class DatasetService {
 
     private final DatasetRepository datasetRepository;
 
-    public Collection<DatasetEntity> findAll() {
+    public List<DatasetEntity> findAll() {
         return datasetRepository.findAll();
     }
 
     public DatasetEntity findByName(String name) {
-        Optional<DatasetEntity> datasetOpt = datasetRepository.findByName(name);
-        return datasetOpt.orElseThrow(() -> new RuntimeException("Dataset not found: " + name));
+        return datasetRepository.findByName(name)
+                .orElseThrow(() -> new ApiException(ErrorCode.DATASET_NOT_FOUND, "Dataset not found: " + name));
     }
 }

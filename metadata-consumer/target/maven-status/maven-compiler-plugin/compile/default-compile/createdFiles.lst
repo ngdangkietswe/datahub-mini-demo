@@ -1,7 +1,3 @@
-dev/ngdangkietswe/entity/DatasetEntity$DatasetEntityBuilder.class
-dev/ngdangkietswe/repository/DatasetRepository.class
-dev/ngdangkietswe/config/KafkaConsumerConfig.class
-dev/ngdangkietswe/entity/DatasetEntity.class
 dev/ngdangkietswe/MetadataConsumerApplication.class
 dev/ngdangkietswe/service/MetadataConsumerService.class
-dev/ngdangkietswe/model/DatasetEvent.class
+dev/ngdangkietswe/config/KafkaConsumerConfig.class

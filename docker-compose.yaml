@@ -13,7 +13,7 @@ services:
       - "5432:5432"
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 123456
+      POSTGRES_PASSWORD: postgres
     command: [ "postgres", "-c", "wal_level=logical" ]
     volumes:
       - swe-postgres:/var/lib/postgresql/data
@@ -96,8 +96,57 @@ services:
           memory: 256M
     networks: [ swe-network ]
 
+  # =======================
+  # Prometheus
+  # =======================
+  prometheus:
+    profiles:
+      - monitoring
+    image: prom/prometheus:v2.47.0
+    container_name: swe-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks: [ swe-network ]
+
+  # =======================
+  # Grafana
+  # =======================
+  grafana:
+    profiles:
+      - monitoring
+    image: grafana/grafana:10.1.0
+    container_name: swe-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - swe-grafana:/var/lib/grafana
+    depends_on: [ prometheus ]
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    networks: [ swe-network ]
+
 volumes:
   swe-postgres:
+  swe-grafana:
 
 networks:
   swe-network:
